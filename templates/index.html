@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Basic AI Chatbot</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="chat-header">
+            <h1>🤖 Basic AI Chatbot</h1>
+            <p>Powered by FastAPI & Gemini AI</p>
+        </header>
+
+        <!-- Chat Messages -->
+        <div id="chat-box" class="chat-box">
+
+            <div class="bot-message">
+                <strong>AI:</strong>
+                Hello! 👋 How can I help you today?
+            </div>
+
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="message-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+            >
+
+            <button id="send-btn">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>     
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
