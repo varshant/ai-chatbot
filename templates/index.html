@@ -2,56 +2,101 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Basic AI Chatbot</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="/static/style.css">
+
 </head>
 
 <body>
 
-    <div class="container">
+<div class="app">
 
-        <!-- Header -->
+    <!-- ================= Sidebar ================= -->
+
+    <aside class="sidebar">
+
+        <button
+            id="new-chat-btn"
+            class="new-chat-btn">
+            + New Chat
+        </button>
+
+        <div
+            id="conversation-list"
+            class="conversation-list">
+
+        </div>
+
+    </aside>
+
+    <!-- ================= Main Chat ================= -->
+
+    <main class="container">
+
         <header class="chat-header">
+
             <h1>🤖 Basic AI Chatbot</h1>
-            <p>Powered by FastAPI & Gemini AI</p>
+
+            <p>
+                Powered by FastAPI & Gemini AI
+            </p>
+
         </header>
 
-        <!-- Chat Messages -->
-        <div id="chat-box" class="chat-box">
+        <div
+            id="chat-box"
+            class="chat-box">
 
             <div class="bot-message">
-                <strong>AI:</strong>
-                Hello! 👋 How can I help you today?
+
+                <div class="markdown-body">
+
+                    Hello 👋
+
+                    <br><br>
+
+                    Start a new conversation!
+
+                </div>
+
             </div>
 
         </div>
 
-        <!-- Input Area -->
         <div class="input-area">
 
             <input
-                type="text"
+
                 id="message-input"
+
+                type="text"
+
                 placeholder="Type your message..."
+
                 autocomplete="off"
+
             >
 
             <button id="send-btn">
+
                 Send
+
             </button>
 
         </div>
 
-    </div>
+    </main>
 
-    <!-- JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>     
-    <script src="/static/script.js"></script>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script src="/static/script.js"></script>
 
 </body>
 
