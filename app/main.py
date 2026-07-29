@@ -3,9 +3,19 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi import Request, HTTPException
+from app.db import (
+    init_db,
+    create_conversation,
+    get_conversation,
+    save_message,
+    get_messages,
+    build_context,
+    list_conversations,
+)
 
 from app.schemas import ChatRequest, ChatResponse
 from app.ai import get_ai_response
+from app.exceptions import GeminiAPIError
 
 
 app = FastAPI(
@@ -13,6 +23,8 @@ app = FastAPI(
     version="1.0.0",
     description="A simple AI chatbot built using FastAPI and Gemini AI."
 )
+
+init_db()
 
 # Serve static files (CSS, JavaScript)
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -57,12 +69,70 @@ async def chat(chat_request: ChatRequest):
             detail="Message cannot be empty."
         )
 
+    conversation_id = chat_request.conversation_id
+
+    if conversation_id is None:
+        title = user_message[:40]
+        conversation_id = create_conversation(title)
+
+    elif get_conversation(conversation_id) is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation not found."
+        )
+
+    save_message(
+        conversation_id,
+        "user",
+        user_message
+    )
+
+    history = build_context(conversation_id)    
+
     try:
-        ai_reply = get_ai_response(user_message)
+
+        reply = get_ai_response(history)
+
+        save_message(
+            conversation_id,
+            "assistant",
+            reply
+        )
 
         return ChatResponse(
-            reply=ai_reply
+            reply=reply,
+            conversation_id=conversation_id
         )
+
+    except GeminiAPIError as e:
+
+        save_message(
+            conversation_id,
+            "assistant",
+            "Unable to generate response.",
+            status="failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )
+
+
+@app.get("/conversations")
+async def conversations():
+    rows = list_conversations()
+    return [dict(row) for row in rows]
+
+
+@app.get("/conversations/{conversation_id}/messages")
+async def conversation_messages(conversation_id: str):
+    if get_conversation(conversation_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation not found."
+        )
+    rows = get_messages(conversation_id)
+    return [dict(row) for row in rows]
     
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))

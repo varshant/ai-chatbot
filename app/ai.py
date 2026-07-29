@@ -1,6 +1,7 @@
 from google import genai
 
 from app.config import settings
+from app.exceptions import GeminiAPIError
 
 
 # Create Gemini client
@@ -10,7 +11,7 @@ client = genai.Client(
 
 print("Using model:", settings.MODEL_NAME)
 
-def get_ai_response(user_message: str) -> str:
+def get_ai_response(history: str) -> str:
     """
     Send the user's message to Gemini and return the response.
     """
@@ -19,11 +20,11 @@ def get_ai_response(user_message: str) -> str:
 
         response = client.models.generate_content(
             model=settings.MODEL_NAME,
-            contents=user_message
+            contents=history
         )
 
         return response.text
 
     except Exception as e:
         print("Gemini Error:", repr(e))
-        raise Exception(str(e))
+        raise GeminiAPIError(str(e)) from e
