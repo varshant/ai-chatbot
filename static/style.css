@@ -78,29 +78,28 @@ body{
     padding:0 10px 10px;
 }
 
-.conversation-item{
+.conversation-item {
+    position: relative;
 
-    background:#2f3037;
+    background: #2f3037;
 
-    padding:12px;
+    padding: 12px 45px 12px 12px; /* Extra space on the right */
 
-    border-radius:8px;
+    border-radius: 8px;
 
-    margin-bottom:10px;
+    margin-bottom: 10px;
 
-    cursor:pointer;
+    cursor: pointer;
 
-    transition:.2s;
+    transition: .2s;
 }
 
-.conversation-item:hover{
-
-    background:#40414f;
+.conversation-item:hover {
+    background: #40414f;
 }
 
-.conversation-item.active{
-
-    background:#0078ff;
+.conversation-item.active {
+    background: #0078ff;
 }
 
 .conversation-title{
@@ -295,44 +294,45 @@ body{
    Markdown
 =========================== */
 
-.markdown-body p{
-
-    margin:10px 0;
+.markdown-body p {
+    margin: 10px 0;
 }
 
 .markdown-body ul,
-.markdown-body ol{
-
-    margin:10px 0;
-
-    padding-left:20px;
+.markdown-body ol {
+    margin: 10px 0;
+    padding-left: 20px;
 }
 
-.markdown-body li{
-
-    margin-bottom:6px;
+.markdown-body li {
+    margin-bottom: 6px;
 }
 
-.markdown-body pre{
-
-    background:#1e1e1e;
-
-    color:white;
-
-    padding:12px;
-
-    border-radius:8px;
-
-    overflow-x:auto;
+/* Code block */
+.markdown-body pre {
+    background: #1e1e1e;
+    color: #f8f8f2;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
 }
 
-.markdown-body code{
+/* Remove background inside code blocks */
+.markdown-body pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+    font-family: Consolas, Monaco, monospace;
+}
 
-    background:#efefef;
-
-    padding:2px 5px;
-
-    border-radius:4px;
+/* Inline code only */
+.markdown-body :not(pre) > code {
+    background: #efefef;
+    color: #d63384;
+    padding: 2px 5px;
+    border-radius: 4px;
 }
 
 /* ===========================
@@ -420,8 +420,12 @@ body{
 }
 
 .delete-btn {
+    position: absolute;
 
-    float: right;
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
 
     background: transparent;
 
@@ -434,9 +438,10 @@ body{
     font-size: 14px;
 
     opacity: 0.7;
+
+    padding: 4px;
 }
 
 .delete-btn:hover {
-
     opacity: 1;
 }
