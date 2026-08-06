@@ -445,3 +445,13 @@ body{
 .delete-btn:hover {
     opacity: 1;
 }
+
+#mic-btn {
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+#mic-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

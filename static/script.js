@@ -1,12 +1,21 @@
 const chatBox = document.getElementById("chat-box");
 const messageInput = document.getElementById("message-input");
 const sendButton = document.getElementById("send-btn");
+const micButton = document.getElementById("mic-btn");
 
 const conversationList = document.getElementById("conversation-list");
 const newChatButton = document.getElementById("new-chat-btn");
 
 let currentConversationId =
     sessionStorage.getItem("conversation_id");
+
+// ------------------------------
+// Speech Recognition State
+// ------------------------------
+
+let isListening = false;
+let restartTimer = null;
+let finalTranscript = "";
 
 // ------------------------------
 // Utilities
@@ -382,12 +391,120 @@ messageInput.addEventListener(
     }
 );
 
+function initializeSpeechRecognition()
+{
+
+    // ------------------------------
+    // Speech-to-Text
+    // ------------------------------
+
+    function initializeSpeechRecognition() {
+        // All speech recognition code here
+    }
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+
+        const recognition = new SpeechRecognition();
+
+        recognition.lang = "en-US";
+
+        recognition.interimResults = false;
+
+        recognition.continuous = false;
+
+        let finalTranscript = "";
+
+        micButton.addEventListener("click", () => {
+
+            finalTranscript = "";
+
+            recognition.start();
+
+        });
+
+        recognition.onstart = () => {
+
+            micButton.disabled = true;
+
+            micButton.innerHTML = "🎙️";
+
+        };
+
+        recognition.onresult = (event) => {
+
+            let transcript = "";
+
+            for (
+                let i = event.resultIndex;
+                i < event.results.length;
+                i++
+            ) {
+
+                transcript +=
+                    event.results[i][0].transcript;
+
+                if (event.results[i].isFinal) {
+
+                    finalTranscript += transcript;
+
+                }
+
+            }
+
+            messageInput.value = transcript;
+
+        };
+
+        recognition.onend = () => {
+
+            micButton.disabled = false;
+
+            micButton.innerHTML = "🎤";
+
+            if (finalTranscript.trim()) {
+
+                messageInput.value = finalTranscript.trim();
+
+                messageInput.focus();
+
+            }
+
+        };
+
+        recognition.onerror = (event) => {
+
+            micButton.disabled = false;
+
+            micButton.innerHTML = "🎤";
+
+            console.error(
+                "Speech Recognition Error:",
+                event.error
+            );
+
+        };
+
+    } else {
+
+        micButton.disabled = true;
+
+        micButton.title =
+            "Speech Recognition is not supported in this browser.";
+
+    }
+}
+
 // ------------------------------
 // Startup
 // ------------------------------
 
 async function init() {
 
+    initializeSpeechRecognition();
     await loadConversationList();
 
     if (currentConversationId) {
